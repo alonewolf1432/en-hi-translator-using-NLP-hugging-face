@@ -42,7 +42,7 @@ tokenizer(["Hello, this is a sentence!", "This is another sentence."])
 with tokenizer.as_target_tokenizer():
     print(tokenizer(["अपने अनुप्रयोग को पहुंचनीयता व्यायाम का लाभ दें"]))
 
-max_input_length = 128
+max_input_length = 128    #here we can even give a higher number 
 max_target_length = 128
 
 source_lang = 'en'
@@ -71,14 +71,14 @@ model = TFAutoModelForSeq2SeqLM.from_pretrained(model_checkpoint)
 batch_size = 16
 learning_rate = 2e-5
 weight_decay = 0.01
-num_train_epochs = 1
+num_train_epochs = 1000
 
 data_collator = DataCollatorForSeq2Seq(tokenizer, model=model, return_tensors = "tf")
 
 generation_data_collator = DataCollatorForSeq2Seq( tokenizer, model=model, return_tensors="tf", pad_to_multiple_of=128)
 
 train_dataset = model.prepare_tf_dataset(
-    tokenized_datasets["test"],
+    tokenized_datasets["train"],
     batch_size=batch_size,
     shuffle = True,
     collate_fn=data_collator,
@@ -101,7 +101,7 @@ generation_dataset = model.prepare_tf_dataset(
 optimizer = AdamWeightDecay(learning_rate=learning_rate, weight_decay_rate=weight_decay)
 model.compile(optimizer=optimizer)
 
-model.fit(train_dataset, validation_data= validation_dataset, epochs= 1)
+model.fit(train_dataset, validation_data= validation_dataset, epochs= 1) #here epochs can be given higher to get more accurate translation but the training time will be increased 
 
 model.save_pretrained("tf_model/")
 
